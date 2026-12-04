@@ -16,7 +16,6 @@ casks=(
 
 formulae=(
   argocd
-  autojump
   aws-sam-cli
   awscli
   c-blosc
