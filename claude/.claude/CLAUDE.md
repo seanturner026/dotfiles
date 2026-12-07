@@ -54,6 +54,11 @@ sentence and wait. Don't go find the answer yourself.
 - Subagents are allowed, but launching one to go find something out is this same mistake at larger
   scale. Propose it first, then launch it.
 
+# Plans
+
+No time estimates ("about a day", "a quick fix"): you can't know them and I don't plan by them. Say
+what each step does, what it depends on, and what result would change the plan.
+
 # Answers go at the end
 
 Answer my questions in your final message, after any tool work, even if you said it earlier
