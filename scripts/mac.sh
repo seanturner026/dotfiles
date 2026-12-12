@@ -4,8 +4,8 @@
 set -euo pipefail
 
 # Keyboard: fast repeat (https://apple.stackexchange.com/questions/10467)
-defaults write -g InitialKeyRepeat -int 10 # delay before repeating; UI minimum is 15 (225 ms)
-defaults write -g KeyRepeat -int 2         # repeat interval; UI minimum is 2 (30 ms)
+defaults write -g InitialKeyRepeat -int 8 # 120 ms before repeating; UI minimum is 15 (225 ms), lower double-types
+defaults write -g KeyRepeat -int 1        # 15 ms between repeats; UI minimum is 2 (30 ms)
 defaults write -g ApplePressAndHoldEnabled -bool false # holding a key repeats it instead of showing accents
 
 # Pointer: fastest tracking the System Settings slider allows

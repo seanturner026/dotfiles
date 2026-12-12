@@ -23,12 +23,12 @@ local function tabs(config)
       tabline_b = {},
       tabline_c = { " " },
       tab_active = {
-        "tab_index",
+        "index",
         current_working_directory,
       },
       tab_inactive = {
         {
-          "tab_index",
+          "index",
           padding = {
             left = 0,
             right = 1,
