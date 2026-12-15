@@ -17,7 +17,6 @@ packages=(
   "ghostty:$HOME/.config/ghostty"
   "herdr:$HOME/.config/herdr"
   "nvim:$HOME/.config/nvim"
-  "tmux:$HOME/.config/tmux"
   "tuicr:$HOME/.config/tuicr"
   "wezterm:$HOME/.config/wezterm"
   "vscode:$HOME/Library/Application Support/Code/User"

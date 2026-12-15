@@ -170,7 +170,6 @@ alias tfwl="echo terraform workspace list && terraform workspace list"
 alias tfwn="echo terraform workspace new && terraform workspace new"
 alias tfws="echo terraform workspace select && terraform workspace select"
 
-alias tmuxr="tmux source-file ~/.tmux.conf"
 
 alias vimdiff='nvim -d'
 

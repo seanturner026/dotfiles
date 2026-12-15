@@ -7,13 +7,19 @@ export NONINTERACTIVE=1 HOMEBREW_NO_ENV_HINTS=1 # no prompts
 
 casks=(
   1password/tap/1password-cli
+  dropbox
   font-jetbrains-mono-nerd-font
   font-roboto-mono-nerd-font
+  ghostty
   libreoffice
+  meetingbar
+  obsidian
   postman
   rectangle
+  spotify
   stats
   wezterm
+  zed
 )
 
 formulae=(
