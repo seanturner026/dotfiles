@@ -54,3 +54,28 @@ jira-new() {
 
   jira issue move "$key" "$state"
 }
+
+# prefect-runs — flow-run pods stuck in ImagePullBackOff/ErrImagePull or older than a day, with Prefect UI links.
+#   usage: prefect-runs
+prefect-runs() {
+  kubectl get pods -n prefect -l prefect.io/flow-run-id -o json \
+  | jq -r '
+      def age: now - (.metadata.creationTimestamp | fromdateiso8601);
+      def fmt: if . >= 86400 then "\(./86400|floor)d" elif . >= 3600 then "\(./3600|floor)h"
+                elif . >= 60 then "\(./60|floor)m" else "\(floor)s" end;
+      def podenv($n): [.spec.containers[0].env[]? | select(.name == $n) | .value][0];
+      def status: (.status.containerStatuses[0].state // {}) as $s
+                  | $s.waiting.reason // $s.terminated.reason // .status.phase;
+      def ui: (podenv("PREFECT_API_URL") // "")
+              | sub("api\\.prefect\\.cloud/api/accounts/"; "app.prefect.cloud/account/")
+              | sub("/workspaces/"; "/workspace/");
+      ["NAME","AGE","STATUS","FLOW","RUN","URL"],
+      (.items | sort_by(.metadata.creationTimestamp) | .[]
+        | select((status | IN("ImagePullBackOff", "ErrImagePull")) or age >= 86400)
+        | [ .metadata.name, (age|fmt), status,
+            .metadata.labels["prefect.io/flow-name"],
+            .metadata.labels["prefect.io/flow-run-name"],
+            ui + "/runs/flow-run/" + .metadata.labels["prefect.io/flow-run-id"] + "?tab=logs" ])
+      | @tsv' \
+  | column -t -s $'\t'
+}
