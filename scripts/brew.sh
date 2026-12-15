@@ -14,6 +14,7 @@ casks=(
   libreoffice
   meetingbar
   obsidian
+  orbstack
   postman
   rectangle
   spotify
