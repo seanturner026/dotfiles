@@ -26,6 +26,7 @@ local function keys(config)
     { mods = "CMD|CTRL", key = "r", action = action.SendKey({ mods = "CTRL|ALT", key = "r" }) }, -- 4
     { mods = "CMD|CTRL", key = "g", action = action.SendKey({ mods = "CTRL|ALT", key = "g" }) }, -- 5
     { mods = "CMD|CTRL", key = "p", action = action.SendKey({ mods = "CTRL|ALT", key = "p" }) }, -- prs
+    { mods = "CMD|CTRL", key = "x", action = action.SendKey({ mods = "CTRL|ALT", key = "x" }) }, -- runner
     { mods = "CMD|CTRL", key = "t", action = action.SendKey({ mods = "CTRL|ALT", key = "t" }) }, -- shell
 
     -- tmux-like bindings
