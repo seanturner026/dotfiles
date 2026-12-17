@@ -76,6 +76,11 @@ type = "shell"
 command = "f tab p"
 
 [[keys.command]]
+key = "ctrl+alt+x"
+type = "shell"
+command = "f tab x"
+
+[[keys.command]]
 key = "ctrl+alt+t"
 type = "shell"
 command = "f tab t"
