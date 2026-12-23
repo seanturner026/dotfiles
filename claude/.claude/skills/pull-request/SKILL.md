@@ -70,6 +70,10 @@ If the entire PR *is* housekeeping (e.g. a dedicated type-annotation cleanup), t
 
 - Re-read the template sections — did you answer each question, or just restate the heading?
 - Scan your bullets — does each one tell the reviewer something the diff doesn't?
-- Title: under 70 characters, imperative mood ("Add X", "Fix Y"), matching recent PRs' convention (`gh pr list --limit 10`).
+- Title: aim for 50 characters, 60 at most. Write it like a commit subject, `area: verb thing`, matching recent PRs'
+prefixes (`gh pr list --limit 10`). Name the change, not how it works or why. Use a comma, not "and", and drop articles
+and filler.
+  - Bad: `mint: report AWS resources a live app no longer declares, and ask before deleting`
+  - Good: `mint: report dangling AWS resources, confirm deleting`
 - Confirm no conversation artifacts leaked in ("as you asked me to...", "per our earlier discussion...") — the reviewer
 wasn't there.
