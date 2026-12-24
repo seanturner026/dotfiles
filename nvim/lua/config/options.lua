@@ -66,5 +66,5 @@ vim.filetype.add({
     },
 })
 
-vim.lsp.set_log_level("off") -- Prevents LSP client log too large errors
+vim.lsp.log.set_level("off") -- Prevents LSP client log too large errors
 vim.diagnostic.config({ virtual_text = true })
